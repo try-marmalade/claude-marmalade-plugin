@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "marmalade": {
+      "type": "http",
+      "url": "https://api.try-marmalade.com/mcp"
+    }
+  }
+}

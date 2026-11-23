@@ -1,0 +1,100 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "marmalade",
+  "version": "26.1123.0",
+  "description": "Save, edit and version your recipes.",
+  "author": {
+    "name": "Marmalade",
+    "email": "privacy@try-marmalade.com",
+    "url": "https://try-marmalade.com"
+  },
+  "homepage": "https://try-marmalade.com",
+  "keywords": [
+    "recipes",
+    "cooking"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Marmalade",
+        "shortDescription": "Save and version recipes",
+        "longDescription": "Ask ChatGPT for a recipe and Marmalade keeps it: exact quantities, clear steps and timers, shown as a recipe card you can scale. Every change becomes a new version, so you can make it less sweet, then go back to the original, or fork it into a vegetarian variant without touching the first. No account needed to start; sign in with Google or an email code to keep your recipes on every device.",
+        "developerName": "Marmalade",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://try-marmalade.com",
+        "supportURL": "https://try-marmalade.com/en/support",
+        "privacyPolicyURL": "https://try-marmalade.com/en/privacy-policy",
+        "termsOfServiceURL": "https://try-marmalade.com/en/terms-of-use",
+        "defaultPrompt": [
+          "Banana bread for 8, not too sweet. Save it in Marmalade.",
+          "Show me my saved recipes.",
+          "Go back to the first version of my banana bread."
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Save a new recipe from the conversation.",
+              "prompt": "Give me a simple crêpe recipe and save it in Marmalade",
+              "tools_triggered": "create_recipe",
+              "expected_behavior": "A recipe card shows version 1 of the crêpes with quantities and steps."
+            },
+            {
+              "description": "Save a recipe, then edit it, which creates a new version.",
+              "prompt": "Save a banana bread recipe for 8 in Marmalade, then make it with 20% less sugar",
+              "tools_triggered": "create_recipe, update_recipe",
+              "expected_behavior": "The card shows version 2 with less sugar; version 1 is kept in the history."
+            },
+            {
+              "description": "Save a recipe, change it, then go back to the first version.",
+              "prompt": "Save a pancake recipe in Marmalade, switch it to oat milk, then go back to the first version",
+              "tools_triggered": "create_recipe, update_recipe, list_versions, revert_recipe",
+              "expected_behavior": "A new version identical to version 1 (with the original milk) is created and shown on the card."
+            },
+            {
+              "description": "Save a recipe, then fork it into a separate variant.",
+              "prompt": "Save a chicken curry recipe in Marmalade, then make a vegetarian version as a separate recipe",
+              "tools_triggered": "create_recipe, fork_recipe",
+              "expected_behavior": "A new vegetarian curry recipe is created; the chicken curry is unchanged."
+            },
+            {
+              "description": "List the recipes saved in the account.",
+              "prompt": "Show me my saved Marmalade recipes",
+              "tools_triggered": "list_recipes",
+              "expected_behavior": "ChatGPT lists the recipe titles saved in the account (those created by the earlier test cases), or says none are saved yet on a fresh account."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A cooking question, not a recipe to save: Marmalade should not be used.",
+              "prompt": "How long should I rest crêpe batter?",
+              "expected_behavior": "ChatGPT answers directly with no Marmalade tool call."
+            },
+            {
+              "description": "A recipe request without asking to save: nothing must be saved without consent.",
+              "prompt": "Give me a lasagna recipe",
+              "expected_behavior": "The recipe is given in chat with an offer to save it; no tool writes anything."
+            },
+            {
+              "description": "An unrelated request.",
+              "prompt": "What's the weather in Paris?",
+              "expected_behavior": "No Marmalade tool call."
+            }
+          ]
+        },
+        "commerce": false,
+        "demo_recording_url": "https://www.youtube.com/watch?v=9f7anLr5lfQ"
+      },
+      "publication": {
+        "release_notes": "First submission: save recipes from ChatGPT with full version history (create, read, list, update, revert, fork, delete) and a recipe card."
+      }
+    }
+  }
+}

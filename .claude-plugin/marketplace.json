@@ -1,0 +1,17 @@
+{
+  "name": "marmalade",
+  "description": "Save, edit and version your recipes.",
+  "owner": {
+    "name": "Marmalade",
+    "email": "privacy@try-marmalade.com",
+    "url": "https://try-marmalade.com"
+  },
+  "plugins": [
+    {
+      "name": "marmalade",
+      "source": "./",
+      "description": "Save, edit and version your recipes.",
+      "version": "26.1123.0"
+    }
+  ]
+}
