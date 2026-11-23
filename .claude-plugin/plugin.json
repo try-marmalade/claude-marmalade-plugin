@@ -1,7 +1,7 @@
 {
   "name": "marmalade",
   "displayName": "Marmalade",
-  "version": "26.1123.0",
+  "version": "26.1123.1",
   "description": "Save, edit and version your recipes.",
   "author": {
     "name": "Marmalade",
@@ -18,5 +18,5 @@
   "supportUrl": "https://try-marmalade.com/en/support",
   "privacyPolicyUrl": "https://try-marmalade.com/en/privacy-policy",
   "termsOfServiceUrl": "https://try-marmalade.com/en/terms-of-use",
-  "repository": "https://github.com/EBf-Studio/claude-marmalade-plugin"
+  "repository": "https://github.com/try-marmalade/claude-marmalade-plugin"
 }

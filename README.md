@@ -17,7 +17,7 @@ Install Marmalade from your assistant's plugin directory. It connects to https:/
 In Claude Code:
 
 ```
-/plugin install marmalade --marketplace EBf-Studio/claude-marmalade-plugin
+/plugin install marmalade --marketplace try-marmalade/claude-marmalade-plugin
 ```
 
 ## Links
