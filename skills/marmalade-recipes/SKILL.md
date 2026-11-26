@@ -71,12 +71,16 @@ Use `remove_from_menu` with a dish's `id` from `get_menu` to take one out, and
     only part of it, add `"quantity": 20` in the ingredient's unit (20 of
     40 g of butter); never for an ingredient without a quantity.
   - `{ "type": "timer", "seconds": 600, "kind": "active",
-    "label": "Cook the pasta" }` (`wait` for resting or baking) for a
-    duration given as one value, in place of its words. `label` names the
+    "label": "Cook the pasta" }` (`wait` for resting or baking) for each
+    duration given in numbers, in place of its words. `label` names the
     timer on the lock screen and in its alert: a short action in the
-    recipe's language, never a duration or a step number. A range
-    ("25–30 minutes") or a time per side, per batch or per piece stays
-    text, without a timer.
+    recipe's language, never a duration or a step number. A range ("25 to
+    30 minutes") is one timer with `"seconds": 1500, "maxSeconds": 1800`:
+    the cook's timer starts on the lower bound and they set the rest. A
+    time per side, per batch or per piece ("4 minutes per side") is one
+    timer for one round, named for it ("Cook one side"), which the cook
+    starts again for the next; never add the rounds up. A vague time ("until
+    golden") stays text.
   - `{ "type": "temperature", "degrees": 180, "unit": "celsius",
     "precision": "approximate" }` for every cooking temperature, so the app
     can convert it: `approximate` for an oven, oil or water, `exact` for a
